@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Frontend Mentor | News Homepage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --soft-orange: hsl(35, 77%, 62%);
+      --soft-red: hsl(5, 85%, 63%);
+
+      --off-white: hsl(36, 100%, 99%);
+      --grayish-blue: hsl(233, 8%, 79%);
+      --dark-grayish-blue: hsl(236, 13%, 42%);
+      --very-dark-blue: hsl(240, 100%, 5%);
+    }
+
+    body {
+      min-block-size: 100vh;
+      padding-block: 2rem;
+      padding-inline: 1rem;
+      background-color: var(--off-white);
+      font-family: 'Inter', sans-serif;
+      color: var(--very-dark-blue);
+    }
+
+    .container {
+      inline-size: 100%;
+      max-inline-size: 1110px;
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-block-end: 2rem;
+    }
+
+    .logo {
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--dark-grayish-blue);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--soft-red);
+    }
+
+    nav a:focus-visible {
+      outline: 2px solid var(--soft-red);
+      outline-offset: 4px;
+    }
+
+    .main-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .hero img {
+      inline-size: 100%;
+      display: block;
+      margin-block-end: 1.5rem;
+    }
+
+    .hero-content {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .hero-text p {
+      color: var(--dark-grayish-blue);
+      line-height: 1.7;
+    }
+
+    .hero-text button {
+      inline-size: fit-content;
+      border: none;
+      background-color: var(--soft-red);
+      color: var(--very-dark-blue);
+      padding-block: 1rem;
+      padding-inline: 2rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .hero-text button:hover,
+    .hero-text button:focus-visible {
+      background-color: var(--very-dark-blue);
+      color: var(--off-white);
+    }
+
+    .hero-text button:focus-visible {
+      outline: 2px solid var(--soft-red);
+      outline-offset: 4px;
+    }
+
+    .sidebar {
+      background-color: var(--very-dark-blue);
+      padding-block: 1.5rem;
+      padding-inline: 1.5rem;
+    }
+
+    .sidebar h2 {
+      color: var(--soft-orange);
+      font-size: 2.5rem;
+      margin-block-end: 2rem;
+    }
+
+    .news-item {
+      padding-block-end: 2rem;
+      margin-block-end: 2rem;
+      border-block-end: 1px solid var(--dark-grayish-blue);
+    }
+
+    .news-item:last-child {
+      border-block-end: none;
+      margin-block-end: 0;
+      padding-block-end: 0;
+    }
+
+    .news-item h3 {
+      margin-block-end: 0.75rem;
+    }
+
+    .news-item a {
+      color: var(--off-white);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .news-item a:hover,
+    .news-item a:focus-visible {
+      color: var(--soft-orange);
+    }
+
+    .news-item p {
+      color: var(--grayish-blue);
+      line-height: 1.7;
+    }
+
+    .articles {
+      display: grid;
+      gap: 2rem;
+      margin-block-start: 4rem;
+    }
+
+    .article-card {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .article-card img {
+      inline-size: 100px;
+      object-fit: cover;
+    }
+
+    .article-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .article-content span {
+      color: var(--soft-red);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .article-content h4 a {
+      color: var(--very-dark-blue);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .article-content h4 a:hover,
+    .article-content h4 a:focus-visible {
+      color: var(--soft-red);
+    }
+
+    .article-content p {
+      color: var(--dark-grayish-blue);
+      line-height: 1.7;
+    }
+
+    @media (min-width: 900px) {
+      .main-grid {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .articles {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <div class="logo">W.</div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">New</a></li>
+          <li><a href="#">Popular</a></li>
+          <li><a href="#">Trending</a></li>
+          <li><a href="#">Categories</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main-grid">
+
+      <section class="hero">
+
+        <picture>
+          <source
+            media="(min-width: 900px)"
+            srcset="./assets/images/image-web-3-desktop.jpg"
+          >
+
+          <img
+            src="./assets/images/image-web-3-mobile.jpg"
+            alt="Colorful abstract blocks"
+          >
+        </picture>
+
+        <div class="hero-content">
+
+          <h1>
+            The Bright Future of Web 3.0?
+          </h1>
+
+          <div class="hero-text">
+            <p>
+              We dive into the next evolution of the web that claims to put the
+              power of the platforms back into the hands of the people. But is
+              it really fulfilling its promise?
+            </p>
+
+            <button>
+              Read More
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <aside class="sidebar">
+
+        <h2>New</h2>
+
+        <article class="news-item">
+          <h3>
+            <a href="#">
+              Hydrogen VS Electric Cars
+            </a>
+          </h3>
+
+          <p>
+            Will hydrogen-fueled cars ever catch up to EVs?
+          </p>
+        </article>
+
+        <article class="news-item">
+          <h3>
+            <a href="#">
+              The Downsides of AI Artistry
+            </a>
+          </h3>
+
+          <p>
+            What are the possible adverse effects of on-demand AI image generation?
+          </p>
+        </article>
+
+        <article class="news-item">
+          <h3>
+            <a href="#">
+              Is VC Funding Drying Up?
+            </a>
+          </h3>
+
+          <p>
+            Private funding by VC firms is down 50% YOY.
+          </p>
+        </article>
+
+      </aside>
+
+    </main>
+
+    <section class="articles">
+
+      <article class="article-card">
+        <img
+          src="./assets/images/image-retro-pcs.jpg"
+          alt="Retro PC"
+        >
+
+        <div class="article-content">
+          <span>01</span>
+
+          <h4>
+            <a href="#">
+              Reviving Retro PCs
+            </a>
+          </h4>
+
+          <p>
+            What happens when old PCs are given modern upgrades?
+          </p>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <img
+          src="./assets/images/image-top-laptops.jpg"
+          alt="Laptop keyboard"
+        >
+
+        <div class="article-content">
+          <span>02</span>
+
+          <h4>
+            <a href="#">
+              Top 10 Laptops of 2022
+            </a>
+          </h4>
+
+          <p>
+            Our best picks for various needs and budgets.
+          </p>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <img
+          src="./assets/images/image-gaming-growth.jpg"
+          alt="Gaming controller"
+        >
+
+        <div class="article-content">
+          <span>03</span>
+
+          <h4>
+            <a href="#">
+              The Growth of Gaming
+            </a>
+          </h4>
+
+          <p>
+            How the pandemic has sparked fresh opportunities.
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+  </div>
+
+</body>
+</html>
